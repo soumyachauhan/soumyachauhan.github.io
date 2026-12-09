@@ -17,7 +17,7 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-ink flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium transition-colors hover:bg-white"
+                  className="text-ink flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors hover:bg-white sm:px-4"
                 >
                   {item.label}
                 </Link>

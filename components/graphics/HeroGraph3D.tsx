@@ -20,7 +20,7 @@ function basePositions() {
     const angle = Math.PI / 2 + ((i - 1) / n) * Math.PI * 2;
     return new THREE.Vector3(
       Math.cos(angle) * 4.5,
-      Math.sin(angle) * 2.3,
+      Math.sin(angle) * 2.1,
       Math.sin(i * 1.9) * 0.9,
     );
   });
@@ -127,7 +127,7 @@ function Scene({ onOpen }: { onOpen: (slug: string) => void }) {
   };
 
   return (
-    <group ref={group} position={[0, 0.5, 0]}>
+    <group ref={group} position={[0, 0.8, 0]}>
       <ambientLight intensity={1.4} />
       <directionalLight position={[4, 6, 6]} intensity={1.6} />
       <lineSegments ref={lines}>

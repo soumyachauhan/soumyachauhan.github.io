@@ -8,7 +8,8 @@ import {
   type PointerEvent,
 } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
-import type { Tile } from '@/content/site';
+import { projects, type Tile } from '@/content/site';
+import { useFilter } from './FilterProvider';
 import { tintClass } from '@/lib/tint';
 
 const spans = { '1x1': [1, 1], '2x1': [2, 1], '1x2': [1, 2], '2x2': [2, 2] } as const;
@@ -19,15 +20,21 @@ const spans = { '1x1': [1, 1], '2x1': [2, 1], '1x2': [1, 2], '2x2': [2, 2] } as 
  */
 export function TileShell({
   tile,
-  dimmed = false,
   children,
   className = '',
 }: {
   tile: Tile;
-  dimmed?: boolean;
   children: React.ReactNode;
   className?: string;
 }) {
+  const { active } = useFilter();
+  const categories =
+    tile.kind === 'project'
+      ? (projects.find((p) => p.slug === tile.slug)?.categories ?? [])
+      : null;
+  // Only project tiles dim; the layout never changes, so nothing reflows.
+  const dimmed = categories !== null && active !== 'all' && !categories.includes(active);
+
   const slot = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const inView = useInView(slot, { once: true, margin: '0px 0px -8% 0px' });
