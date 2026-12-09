@@ -174,12 +174,14 @@ body {
     transparent 60%
   );
 }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .tile-surface:hover {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
       translateY(-4px);
     box-shadow: var(--shadow-lift);
   }
+}
+@media (hover: hover) and (pointer: fine) {
   .tile-surface:hover::before {
     opacity: 1;
   }
@@ -327,4 +329,16 @@ body {
 }
 .tile-slot[data-shown='true'] .fade-in {
   animation: fade-in 0.6s ease-out 0.5s both;
+}
+
+.g-node circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+.g-node:hover circle {
+  transform: scale(1.2);
+}
+a:focus-visible .g-node circle {
+  stroke-width: 5;
 }
