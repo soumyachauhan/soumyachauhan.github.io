@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------ design tokens */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: #eef0f5;
+  --color-tile: #ffffff;
+  --color-ink: #14141a;
+  --color-muted: #5c5c68;
+  --color-line: #dcdfe8;
+
+  --color-brand-from: #1a63ff;
+  --color-brand-to: #6a3df5;
+
+  --color-blue-soft: #e6efff;
+  --color-blue-strong: #1a63ff;
+  --color-mint-soft: #dcf5e8;
+  --color-mint-strong: #1f9d5c;
+  --color-peach-soft: #ffe8dc;
+  --color-peach-strong: #e8662a;
+  --color-lilac-soft: #ece6ff;
+  --color-lilac-strong: #6a3df5;
+  --color-rose-soft: #ffe3ec;
+  --color-rose-strong: #e0245e;
+  --color-butter-soft: #fff3c4;
+  --color-butter-strong: #a87900;
+
+  --radius-tile: 28px;
+  --shadow-lift: 0 18px 40px -18px rgb(20 20 26 / 0.28), 0 4px 10px -4px rgb(20 20 26 / 0.08);
+}
+
+/* A tint scope exposes --tint-soft / --tint-strong to everything inside it. */
+@theme inline {
+  --color-tint-soft: var(--tint-soft, var(--color-tile));
+  --color-tint-strong: var(--tint-strong, var(--color-brand-from));
+}
+
+@utility tint-blue {
+  --tint-soft: var(--color-blue-soft);
+  --tint-strong: var(--color-blue-strong);
+}
+@utility tint-mint {
+  --tint-soft: var(--color-mint-soft);
+  --tint-strong: var(--color-mint-strong);
+}
+@utility tint-peach {
+  --tint-soft: var(--color-peach-soft);
+  --tint-strong: var(--color-peach-strong);
+}
+@utility tint-lilac {
+  --tint-soft: var(--color-lilac-soft);
+  --tint-strong: var(--color-lilac-strong);
+}
+@utility tint-rose {
+  --tint-soft: var(--color-rose-soft);
+  --tint-strong: var(--color-rose-strong);
+}
+@utility tint-butter {
+  --tint-soft: var(--color-butter-soft);
+  --tint-strong: var(--color-butter-strong);
+}
+
+@utility text-brand {
+  background-image: linear-gradient(100deg, var(--color-brand-from), var(--color-brand-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-brand {
+  background-image: linear-gradient(135deg, var(--color-brand-from), var(--color-brand-to));
+}
+
+/* ------------------------------------------------------------ base */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 3px solid var(--color-brand-from);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------------------ keynote grid */
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 210px;
+  gap: 16px;
+}
+.tile-slot {
+  grid-column: 1;
+  grid-row: var(--sm-r) / span var(--rs);
+}
+@media (min-width: 640px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tile-slot {
+    grid-column: var(--md-c) / span var(--cs);
+    grid-row: var(--md-r) / span var(--rs);
+  }
+}
+@media (min-width: 1100px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tile-slot {
+    grid-column: var(--lg-c) / span var(--cs);
+    grid-row: var(--lg-r) / span var(--rs);
+  }
+}
+
+.tile-surface {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--tint-soft, var(--color-tile));
+  padding: 24px;
+  isolation: isolate;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+/* cursor-follow spotlight (fine pointers only, set in Tile.tsx) */
+.tile-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.9),
+    transparent 60%
+  );
+  transition: opacity 0.3s ease;
+}
+.tile-surface[class*='tint-']::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.55),
+    transparent 60%
+  );
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile-surface:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+      translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
+  .tile-surface:hover::before {
+    opacity: 1;
+  }
+}
+.tile-surface[data-dim='true'] {
+  opacity: 0.38;
+  filter: saturate(0.5);
+}
+
+.tile-eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.tile-label {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.tile-body {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-muted);
+}
+/* makes the whole tile one big click target around its single link */
+.stretch-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-tile);
+}
+
+/* ------------------------------------------------------------ MDX prose */
+.prose-case {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.prose-case h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.prose-case h2::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 5px;
+  margin-bottom: 14px;
+  border-radius: 99px;
+  background: var(--tint-strong, var(--color-brand-from));
+}
+.prose-case p,
+.prose-case ul,
+.prose-case ol {
+  margin: 0 0 1rem;
+}
+.prose-case ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-case ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-case a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--tint-strong, var(--color-brand-from));
+}
+.prose-case blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--tint-strong, var(--color-brand-from));
+  color: var(--color-muted);
+}
+.prose-case code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--color-page);
+  font-size: 0.9em;
+}
