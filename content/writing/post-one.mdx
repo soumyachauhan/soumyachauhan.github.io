@@ -1,7 +1,21 @@
 ---
-title: '[POST TITLE 1]'
-date: '[DATE]'
-summary: '[POST SUMMARY 1]'
+title: 'Simple tree models beat graph networks in my first Elliptic trial'
+date: '2026-12-09'
+summary: 'A small experiment on Bitcoin fraud labels, and what the numbers do and do not show.'
 ---
 
-[PLACEHOLDER: write the first post here.]
+For my graph neural network fraud research I started with a warm-up: classify Bitcoin transactions as illicit or licit on the original Elliptic dataset.
+
+The split is by time. I trained on the first 29 time steps, tuned the threshold on steps 30–34, and tested on steps 35–49, so nothing from the future leaks into training.
+
+I scored five models on the same test transactions:
+
+- Logistic regression on each transaction's own features: F1 0.35
+- GCN: F1 0.43
+- GraphSAGE: F1 0.59
+- Random forest on own features: F1 0.79
+- Random forest on own features plus aggregated neighbour features: F1 0.79, PR-AUC 0.78
+
+The surprise was how well a plain random forest did. Giving it a summary of each transaction's neighbours matched or beat both graph networks.
+
+Two cautions. This is one run with one seed, so there are no confidence intervals. And late time steps are known to be harder because the data drifts, so the per-step chart matters more than any single headline number. Next I want to test whether the same pattern holds on Elliptic2, where the unit is a whole subgraph.

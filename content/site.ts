@@ -77,14 +77,15 @@ export const site = {
     'Portfolio of Soumya Chauhan: full-stack software engineer and final-year Data Science and Business Analytics student in Mumbai, working across web, data and AI.',
   about: [
     'I am a final-year Data Science and Business Analytics student and a full-stack software engineer based in Mumbai.',
-    'I build with Next.js and TypeScript, Strapi and AWS, and I work on data, machine learning and AI projects.',
-    '[ADD A FEW MORE SENTENCES ABOUT YOURSELF]',
+    'At Brani, a freelance firm, I help build and maintain a major Indian brokerage platform across backend and frontend, own an inventory management system as its sole developer, and have set up Strapi headless CMS backends for client platforms.',
+    'Alongside that I work on data, machine learning and research: payment analytics on India’s UPI data, graph neural networks for fraud detection, and a loan-default model that reached a 95–96% ROC-AUC.',
   ],
+
   portrait: '', // e.g. '/portrait.jpg' (put the file in /public). Empty shows a placeholder.
   links: {
     github: 'https://github.com/soumyachauhan',
     linkedin: '[LINKEDIN URL]',
-    email: '[EMAIL ADDRESS]',
+    email: 'soumyachauhan05@gmail.com',
   },
   footer: 'Soumya Chauhan',
 } as const;
@@ -231,7 +232,7 @@ export const tiles: Tile[] = [
     size: '1x1',
     tint: 'mint',
     eyebrow: 'Currently building',
-    text: '[CURRENT PROJECT]',
+    text: 'Inventory Management System',
     place: { lg: { col: 1, row: 2 }, md: { col: 1, row: 5 }, sm: { row: 6 } },
   },
   {

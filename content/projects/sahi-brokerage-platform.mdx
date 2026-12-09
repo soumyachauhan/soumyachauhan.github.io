@@ -1,9 +1,7 @@
 ---
 links:
-  - label: '[LINK LABEL, e.g. Live site]'
-    href: '[URL]'
-  - label: '[LINK LABEL, e.g. Source code]'
-    href: '[URL]'
+  - label: 'Sahi (live site)'
+    href: 'https://www.sahi.com'
 ---
 
 ## Summary
@@ -12,18 +10,20 @@ Content, accessibility and performance work on a live brokerage website.
 
 ## The problem
 
-[PLACEHOLDER: what problem does this project solve, and for whom?]
+A live brokerage site has to be readable by everyone and meet SEBI's digital accessibility expectations, while staying fast and well described to search engines.
 
 ## Approach
 
-[PLACEHOLDER: how you approached it. Add steps, decisions and trade-offs here.]
+- **Accessibility audit.** Covered 95 URLs and logged 6,552 raw findings. I grouped them into a remediation plan ordered by how many pages each issue affects, mapped to RPwD, WCAG, GIGW and IS 17802 expectations. The biggest sitewide items were unclear buttons and CTAs, moving news content with no way to pause it, a repeated footer, and low-contrast text.
+- **Structured-data audit.** Reviewed the JSON-LD on the homepage, product pages, Charts, Partners and Pricing (18 May 2026) and recommended fixes, such as a consistent domain, a working logo URL, and page-level product schema in place of generic sitewide blocks.
+- **Platform engineering at Brani.** Part of the core team on the platform's full-stack codebase. Planned and carried out a media asset migration from EC2 to AWS S3 across staging and production with zero service disruption, and worked on CI/CD setup and scaling.
 
 ## Stack
 
-- [STACK ITEM]
-- [STACK ITEM]
-- [STACK ITEM]
+- AWS S3 and EC2
+- CI/CD pipelines
+- Python scripts for audit and report generation
 
 ## Result
 
-[KEY RESULT]
+A prioritised accessibility plan covering 95 pages, a structured-data audit with concrete fixes, and a zero-downtime media migration to S3.

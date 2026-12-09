@@ -1,9 +1,7 @@
 ---
 links:
-  - label: '[LINK LABEL, e.g. Live site]'
-    href: '[URL]'
-  - label: '[LINK LABEL, e.g. Source code]'
-    href: '[URL]'
+  - label: 'Source code on GitHub'
+    href: 'https://github.com/soumyachauhan/mlops-capstone'
 ---
 
 ## Summary
@@ -12,18 +10,23 @@ A model served as an API, packaged in containers and deployed automatically.
 
 ## The problem
 
-[PLACEHOLDER: what problem does this project solve, and for whom?]
+A trained model is only useful once it can be called reliably, redeployed without manual steps, and watched for failures. This capstone, built for the course's end-to-end MLOps assignment, covers that whole path on a small example.
 
 ## Approach
 
-[PLACEHOLDER: how you approached it. Add steps, decisions and trade-offs here.]
+- **Model and tracking.** A linear regression predicts house price from area. Training runs are logged with MLflow, and the dataset is versioned with DVC.
+- **API.** A FastAPI service exposes a `/predict` endpoint, rejects bad input, and logs every request and error.
+- **Containers and CI.** The service is packaged in a Docker image. A GitHub Actions workflow builds the image and pushes it to Docker Hub on every push to `main`.
+- **Infrastructure.** Terraform provisions an AWS EC2 instance in ap-south-1 that pulls and runs the container.
+- **Monitoring.** A script watches the prediction log and emails an alert when the error rate passes 20%.
 
 ## Stack
 
-- [STACK ITEM]
-- [STACK ITEM]
-- [STACK ITEM]
+- Python, scikit-learn, FastAPI
+- MLflow and DVC
+- Docker and GitHub Actions
+- Terraform and AWS EC2
 
 ## Result
 
-[KEY RESULT]
+A complete, working pipeline in a public repository: API, CI, container build, infrastructure as code and monitoring.

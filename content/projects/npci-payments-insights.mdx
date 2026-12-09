@@ -1,9 +1,7 @@
 ---
 links:
-  - label: '[LINK LABEL, e.g. Live site]'
-    href: '[URL]'
-  - label: '[LINK LABEL, e.g. Source code]'
-    href: '[URL]'
+  - label: 'Live site: NPCI Payments Explorer'
+    href: 'https://npci-payments-explorer.vercel.app'
 ---
 
 ## Summary
@@ -12,18 +10,24 @@ An interactive page that turns India's payment statistics into something anyone 
 
 ## The problem
 
-[PLACEHOLDER: what problem does this project solve, and for whom?]
+India's payment statistics are published by several bodies in different formats: NPCI, the RBI, PhonePe Pulse, the Census and TRAI. Each one answers only part of a question. This project brings them together so a visitor can ask plain questions such as how fast UPI is growing, which banks decline the most transactions, or why some states use UPI far more per person than others.
+
+It was built as an M.Sc. Data Science dissertation project.
 
 ## Approach
 
-[PLACEHOLDER: how you approached it. Add steps, decisions and trade-offs here.]
+- A Python pipeline loads dated raw snapshots into DuckDB, then runs the models (statsmodels, scikit-learn and PySAL).
+- It writes small JSON files, each checked against a schema, and records which raw files every output came from, with checksums.
+- A static Next.js site reads only those files and plots them. It has eight modules: Overview, Growth and forecast, Banks, States, Cash vs digital, Inclusion index, Ask the data, and Data and methods.
+- All data is aggregate and comes from public sources, taken as a single snapshot on 12 November 2026. The site states its limits openly, for example that NPCI's state-level UPI history only starts in April 2023.
 
 ## Stack
 
-- [STACK ITEM]
-- [STACK ITEM]
-- [STACK ITEM]
+- Python 3.12, DuckDB, statsmodels, scikit-learn, PySAL
+- Next.js, TypeScript, Tailwind CSS
+- ECharts and MapLibre for charts and maps
+- Vercel for hosting
 
 ## Result
 
-[KEY RESULT]
+A live, public site with eight modules. In the data work, 99.5% of NPCI's state-wise UPI rows were matched to official district codes.

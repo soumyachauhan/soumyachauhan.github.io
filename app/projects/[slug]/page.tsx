@@ -43,6 +43,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   const project = projects[index];
   const { data, body } = getProject(slug);
+  const links = data.links ?? [];
   const neighbours = [
     {
       label: 'Previous project',
@@ -75,18 +76,22 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <article className="prose-case rounded-tile bg-tile mt-4 p-8 sm:p-12">
         <MDXRemote source={body} />
-        <h2>Links</h2>
-        <ul>
-          {(data.links ?? []).map((link) => (
-            <li key={link.label}>
-              {isPlaceholder(link.href) ? (
-                <span className="text-muted">{link.label}</span>
-              ) : (
-                <a href={link.href}>{link.label}</a>
-              )}
-            </li>
-          ))}
-        </ul>
+        {links.length > 0 && (
+          <>
+            <h2>Links</h2>
+            <ul>
+              {links.map((link) => (
+                <li key={link.label}>
+                  {isPlaceholder(link.href) ? (
+                    <span className="text-muted">{link.label}</span>
+                  ) : (
+                    <a href={link.href}>{link.label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </article>
 
       <nav aria-label="More projects" className="mt-4 grid gap-4 sm:grid-cols-2">

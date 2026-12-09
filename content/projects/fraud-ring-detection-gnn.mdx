@@ -1,9 +1,5 @@
 ---
-links:
-  - label: '[LINK LABEL, e.g. Live site]'
-    href: '[URL]'
-  - label: '[LINK LABEL, e.g. Source code]'
-    href: '[URL]'
+links: []
 ---
 
 ## Summary
@@ -12,18 +8,28 @@ Research on spotting groups of accounts that work together to commit fraud in fa
 
 ## The problem
 
-[PLACEHOLDER: what problem does this project solve, and for whom?]
+Fraud is often coordinated. A single transfer can look ordinary while the pattern across several accounts does not. A model that scores transactions one at a time cannot see that pattern.
 
 ## Approach
 
-[PLACEHOLDER: how you approached it. Add steps, decisions and trade-offs here.]
+The work has two parts.
+
+**Research design (Elliptic2).** A five-person group project for a Research Methodology course. It proposes classifying suspicious fund-flow subgraphs in the Elliptic2 Bitcoin dataset with a graph neural network, compared fairly against a strong group-level XGBoost baseline under a leakage-audited split. This part is a design and presentation: no model was run for it.
+
+**Warm-up trial (original Elliptic dataset).** A smaller experiment on labelling Bitcoin transactions as illicit or licit, with an interactive page to explore the results.
+
+- Time-based split: train on steps 1–29, validate on 30–34, test on 35–49.
+- Five models scored on the same test transactions: logistic regression, two random forests, a GCN and GraphSAGE.
+- Class imbalance handled with class weights, with the decision threshold tuned on the validation weeks.
 
 ## Stack
 
-- [STACK ITEM]
-- [STACK ITEM]
-- [STACK ITEM]
+- Python, scikit-learn
+- PyTorch (GCN and GraphSAGE written without a graph library)
+- d3 for the results page
 
 ## Result
 
-[KEY RESULT]
+On the test weeks of the trial, the best model was a random forest using each transaction's own features plus aggregated neighbour features. It reached an F1 of 0.79 and a PR-AUC of 0.78 on the illicit class. GraphSAGE reached an F1 of 0.59 and the GCN 0.43. The simple tree models beat the plain graph networks.
+
+This is one run with one seed and no confidence intervals, so read it as a first signal, not a conclusion.

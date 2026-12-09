@@ -1,7 +1,16 @@
 ---
-title: '[POST TITLE 2]'
-date: '[DATE]'
-summary: '[POST SUMMARY 2]'
+title: 'Turning 6,552 accessibility findings into a plan'
+date: '2026-12-09'
+summary: 'How I prioritised an accessibility audit of a brokerage website by how many pages each issue touches.'
 ---
 
-[PLACEHOLDER: write the second post here.]
+An automated accessibility audit of 95 URLs on a live brokerage site returned 6,552 raw findings. A list that long is not a plan, so I grouped the findings into issues and ranked them by one question: how many pages does each one affect?
+
+That ordering made the work obvious:
+
+- **One-page issues** came first. Cheap, self-contained, and they remove noise.
+- **Sitewide components** came next. Unclear buttons and CTAs and a repeated footer each touched 94 to 95 pages, so one fix reached almost every page.
+- **Moving content** such as the news ticker needed a pause control, which matters for anyone who cannot read text that keeps moving.
+- **Low-contrast text and inconsistent link names or image descriptions** closed out the plan.
+
+The last step is the one that is easy to skip: re-run the audit after the fixes and keep the evidence that things improved. For a regulated product, being able to show that matters as much as the fix.
