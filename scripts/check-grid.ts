@@ -12,13 +12,18 @@ const spans: Record<Tile['size'], [number, number]> = {
   '2x2': [2, 2],
 };
 
-function check(name: string, cols: number, get: (t: Tile) => [number, number, number, number]) {
+function check(
+  name: string,
+  cols: number,
+  get: (t: Tile) => [number, number, number, number],
+) {
   const taken = new Map<string, string>();
   let maxRow = 0;
   const errors: string[] = [];
   for (const t of tiles) {
     const [col, row, cs, rs] = get(t);
-    if (col < 1 || col + cs - 1 > cols) errors.push(`${t.id}: leaves the grid horizontally`);
+    if (col < 1 || col + cs - 1 > cols)
+      errors.push(`${t.id}: leaves the grid horizontally`);
     for (let r = row; r < row + rs; r++) {
       for (let c = col; c < col + cs; c++) {
         const key = `${c},${r}`;
@@ -39,7 +44,12 @@ function check(name: string, cols: number, get: (t: Tile) => [number, number, nu
 
 const failures =
   check('lg (4 cols)', 4, (t) => [t.place.lg.col, t.place.lg.row, ...spans[t.size]]) +
-  check('md (2 cols)', 2, (t) => [t.place.md.col, t.place.md.row, Math.min(2, spans[t.size][0]), spans[t.size][1]]) +
+  check('md (2 cols)', 2, (t) => [
+    t.place.md.col,
+    t.place.md.row,
+    Math.min(2, spans[t.size][0]),
+    spans[t.size][1],
+  ]) +
   check('sm (1 col)', 1, (t) => [1, t.place.sm.row, 1, spans[t.size][1]]);
 
 process.exit(failures ? 1 : 0);

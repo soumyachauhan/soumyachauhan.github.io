@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Header />
-        <main id="main" className="mx-auto w-full max-w-[1280px] px-4 pb-16 sm:px-6">
+        <main id="main" className="mx-auto w-full max-w-[1280px] px-4 pt-6 pb-16 sm:px-6">
           {children}
         </main>
         <Footer />

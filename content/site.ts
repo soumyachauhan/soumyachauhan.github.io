@@ -9,7 +9,8 @@
 export type TileSize = '1x1' | '2x1' | '1x2' | '2x2';
 export type Tint = 'blue' | 'mint' | 'peach' | 'lilac' | 'rose' | 'butter';
 export type Category = 'fintech' | 'ml' | 'genai' | 'web';
-export type ProjectGraphic = 'sparkline' | 'bars' | 'nodes' | 'chat' | 'browser' | 'pipeline';
+export type ProjectGraphic =
+  'sparkline' | 'bars' | 'nodes' | 'chat' | 'browser' | 'pipeline';
 
 /** Explicit grid position (1-based) per breakpoint: 4 cols >=1100px, 2 cols >=640px, 1 col below. */
 export interface Placement {
@@ -30,7 +31,11 @@ export type Tile = TileBase &
   (
     | { kind: 'hero' }
     | { kind: 'stat'; label: string }
-    | { kind: 'icons'; label: string; items: { icon: 'web' | 'data' | 'ai'; name: string }[] }
+    | {
+        kind: 'icons';
+        label: string;
+        items: { icon: 'web' | 'data' | 'ai'; name: string }[];
+      }
     | { kind: 'current'; eyebrow: string; text: string }
     | { kind: 'open'; text: string }
     | { kind: 'graph'; caption: string }
@@ -123,7 +128,8 @@ export const projects: Project[] = [
   {
     slug: 'enterprise-ai-assistant',
     title: 'Enterprise AI Assistant',
-    summary: 'A question-answering assistant that reads company documents and cites its sources.',
+    summary:
+      'A question-answering assistant that reads company documents and cites its sources.',
     tags: ['genai'],
     categories: ['genai'],
     tint: 'lilac',
@@ -141,7 +147,8 @@ export const projects: Project[] = [
   {
     slug: 'mlops-capstone',
     title: 'MLOps Capstone',
-    summary: 'A model served as an API, packaged in containers and deployed automatically.',
+    summary:
+      'A model served as an API, packaged in containers and deployed automatically.',
     tags: ['ml', 'devops'],
     categories: ['ml'],
     tint: 'butter',

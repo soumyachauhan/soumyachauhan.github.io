@@ -3,9 +3,12 @@ import { nav, site } from '@/content/site';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-page/80 backdrop-blur-md">
+    <header className="border-line/70 bg-page/80 sticky top-0 z-40 border-b backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="-mx-2 flex min-h-11 items-center px-2 text-[15px] font-semibold">
+        <Link
+          href="/"
+          className="-mx-2 flex min-h-11 items-center px-2 text-[15px] font-semibold"
+        >
           {site.name}
         </Link>
         <nav aria-label="Primary">
@@ -14,7 +17,7 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium text-ink transition-colors hover:bg-white"
+                  className="text-ink flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium transition-colors hover:bg-white"
                 >
                   {item.label}
                 </Link>
