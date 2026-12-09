@@ -153,7 +153,6 @@ export const projects: Project[] = [
     categories: ['ml'],
     tint: 'butter',
     graphic: 'pipeline',
-    badge: 'API → CI → AWS',
   },
 ];
 

@@ -27,7 +27,7 @@ export function TileShell({
   } as CSSProperties;
 
   return (
-    <div id={tile.id} className="tile-slot" style={style}>
+    <div id={tile.id} className="tile-slot" style={style} data-shown="true">
       <div
         className={`tile-surface ${tile.tint ? tintClass[tile.tint] : ''} ${className}`}
       >

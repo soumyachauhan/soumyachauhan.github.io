@@ -289,3 +289,42 @@ body {
     transparent 60%
   );
 }
+
+/* ------------------------------------------------------------ graphic animations */
+/* Graphics are fully drawn by default; the animation only plays once a tile is revealed. */
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.draw {
+  stroke-dasharray: 1;
+}
+.grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.tile-slot[data-shown='true'] .draw {
+  animation: draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.tile-slot[data-shown='true'] .grow {
+  animation: grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tile-slot[data-shown='true'] .fade-in {
+  animation: fade-in 0.6s ease-out 0.5s both;
+}
